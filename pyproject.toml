@@ -13,15 +13,22 @@ members = ["sub-proj"]
 dev = [
     "mypy>=1.18.2",
     "pre-commit>=4.3.0",
+    "pytest>=8.4.2",
     "ruff>=0.14.0",
     "types-tqdm>=4.67.0.20250809",
 ]
 
 [tool.mypy]
 strict = true
-mypy_path = "src"
-exclude = ["venv", ".venv", "migrations"]
 python_version = "3.13"
+mypy_path = "src"
+explicit_package_bases = true
+namespace_packages = true
+exclude = ["venv", ".venv", "migrations"]
+
+[[tool.mypy.overrides]]
+module = ["pytest", "pytest.*"]
+ignore_missing_imports = true
 
 [tool.ruff]
 indent-width = 4
@@ -71,3 +78,18 @@ keep-runtime-typing = true
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers"
+]
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks tests as integration tests"
+]

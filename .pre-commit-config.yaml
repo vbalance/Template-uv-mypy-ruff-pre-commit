@@ -10,4 +10,14 @@ repos:
     hooks:
       - id: mypy
         files: '(src|tests)/.*\.py$'
-        args: [--config-file=./pyproject.toml]
+        args: [--config-file=./pyproject.toml, --explicit-package-bases]
+        additional_dependencies: [pytest]
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: bash -c 'PYTHONPATH=src uv run pytest'
+        language: system
+        types: [python]
+        pass_filenames: false
+        always_run: true
