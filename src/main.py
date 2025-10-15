@@ -1,12 +1,3 @@
-def custom_print(msg: str) -> None:
-    """Print a message to the console.
-
-    Args:
-        msg: The message to print
-    """
-    __builtins__.print(msg)
-
-
 def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
     """Extended Euclidean Algorithm (iterative version for better efficiency).
 
@@ -84,19 +75,19 @@ def main() -> None:
         (-30, -18),
     ]
 
-    custom_print("Extended Euclidean Algorithm Results (Optimized Iterative Version):")
-    custom_print("=" * 70)
+    print("Extended Euclidean Algorithm Results (Optimized Iterative Version):")
+    print("=" * 70)
 
     for a, b in test_cases:
         gcd, x, y = extended_gcd(a, b)
         is_valid = verify_extended_gcd(a, b, gcd, x, y)
 
-        custom_print(f"a = {a}, b = {b}")
-        custom_print(f"gcd({a}, {b}) = {gcd}")
-        custom_print(f"Bézout coefficients: x = {x}, y = {y}")
-        custom_print(f"Verification: {a} * {x} + {b} * {y} = {a * x + b * y} = {gcd}")
-        custom_print(f"Valid: {is_valid}")
-        custom_print("-" * 50)
+        print(f"a = {a}, b = {b}")
+        print(f"gcd({a}, {b}) = {gcd}")
+        print(f"Bézout coefficients: x = {x}, y = {y}")
+        print(f"Verification: {a} * {x} + {b} * {y} = {a * x + b * y} = {gcd}")
+        print(f"Valid: {is_valid}")
+        print("-" * 50)
 
 
 if __name__ == "__main__":

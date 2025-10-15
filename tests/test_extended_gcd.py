@@ -2,7 +2,7 @@
 
 import pytest
 
-from main import extended_gcd, verify_extended_gcd
+from src.main import extended_gcd, verify_extended_gcd
 
 
 class TestExtendedGCD:
